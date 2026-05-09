@@ -1,0 +1,343 @@
+/* ══════════════════════════════════════
+   Al Mahjoub – course.css
+   ══════════════════════════════════════ */
+
+/* ── HERO ─────────────────────────── */
+.course-hero {
+  padding: 9rem 3rem 3.5rem;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.course-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+.course-hero::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,.07) 0%, transparent 70%);
+  bottom: -100px; right: -60px;
+  border-radius: 50%; pointer-events: none;
+}
+.course-hero-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  position: relative; z-index: 1;
+}
+
+.ch-breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: rgba(255,255,255,.55);
+  margin-bottom: 1.5rem;
+}
+.ch-breadcrumb a {
+  color: rgba(255,255,255,.7);
+  text-decoration: none; transition: color .2s;
+}
+.ch-breadcrumb a:hover { color: white; }
+
+.ch-icon {
+  font-size: 48px;
+  margin-bottom: 1rem;
+  display: inline-block;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.2));
+}
+.ch-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.05;
+  margin-bottom: .5rem;
+}
+.ch-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,.65);
+  margin-bottom: 1.8rem;
+}
+
+.ch-meta {
+  display: flex; gap: 0;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 14px; overflow: hidden;
+  max-width: 300px; margin-bottom: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+.ch-meta-item {
+  flex: 1; padding: .9rem 1rem;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.12);
+}
+.ch-meta-item:last-child { border-right: none; }
+.ch-meta-num {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900; color: white;
+}
+.ch-meta-lbl {
+  font-size: 10px; color: rgba(255,255,255,.55);
+  letter-spacing: .8px; text-transform: uppercase; margin-top: 2px;
+}
+
+.ch-progress-wrap {
+  max-width: 400px;
+}
+.ch-progress-bar {
+  height: 6px;
+  background: rgba(255,255,255,.2);
+  border-radius: 3px; overflow: hidden;
+}
+.ch-progress-fill {
+  height: 6px;
+  background: white;
+  border-radius: 3px;
+  transition: width .6s ease;
+}
+
+/* ── BODY ─────────────────────────── */
+.course-body {
+  padding: 4rem 3rem 7rem;
+  background: var(--bg, #FAFAF8);
+}
+.course-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.sessions-header { margin-bottom: 2rem; }
+
+/* ── SESSION CARDS ────────────────── */
+.sessions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 3rem;
+}
+
+.session-card {
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #EDEAE4);
+  border-radius: 16px;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-shadow:
+    0 2px 0 #e8e4de,
+    0 4px 0 #e0dbd3,
+    0 8px 20px rgba(0,0,0,.07);
+  transition: transform .25s, box-shadow .25s, border-color .2s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+/* left accent line */
+.session-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--border2, #DDD9D2);
+  border-radius: 4px 0 0 4px;
+  transition: background .2s;
+}
+.session-card:hover::before { background: var(--flame, #E84A2F); }
+
+.session-card:hover {
+  transform: translateX(5px);
+  box-shadow:
+    0 2px 0 #e8e4de,
+    0 8px 28px rgba(232,74,47,.12),
+    0 16px 40px rgba(0,0,0,.08);
+  border-color: var(--flame-mid, #F07A5A);
+}
+.session-card.completed::before { background: #1C9A58; }
+.session-card.completed {
+  border-color: #C8EEDD;
+  background: #FAFFFE;
+}
+
+.session-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.session-num {
+  width: 48px; height: 48px;
+  border-radius: 13px;
+  background: var(--flame-light, #FDE8E4);
+  color: var(--flame-dark, #A8321F);
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background .2s, color .2s;
+}
+.session-card.completed .session-num {
+  background: #E8F7EF;
+  color: #1C9A58;
+}
+
+.session-info { flex: 1; }
+.session-title {
+  font-size: 15px; font-weight: 600;
+  color: var(--text, #18150F);
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 3px;
+}
+.session-sub {
+  font-size: 12px;
+  color: var(--text3, #AAA49C);
+}
+
+.session-card-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.session-status {
+  font-size: 12px;
+  color: var(--text3, #AAA49C);
+  white-space: nowrap;
+}
+.session-status.done {
+  color: #1C9A58;
+  font-weight: 600;
+}
+
+.session-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 9px 18px;
+  background: var(--flame, #E84A2F);
+  color: white;
+  border: none; border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+  white-space: nowrap;
+}
+.session-btn:hover { background: var(--flame-dark, #A8321F); transform: scale(1.04); }
+.session-btn.rewatched { background: #1C9A58; }
+.session-btn.rewatched:hover { background: #157A45; }
+
+.play-ico {
+  font-size: 10px;
+  display: inline-block;
+}
+
+/* ── VIDEO MODAL ──────────────────── */
+.video-modal {
+  position: fixed; inset: 0;
+  z-index: 999;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.6);
+  backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.video-modal.open { opacity: 1; pointer-events: all; }
+
+.video-modal-box {
+  background: var(--surface, #fff);
+  border-radius: 22px;
+  width: min(700px, 95vw);
+  overflow: hidden;
+  box-shadow: 0 40px 100px rgba(0,0,0,.25);
+  transform: scale(.92) translateY(24px);
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.video-modal.open .video-modal-box {
+  transform: scale(1) translateY(0);
+}
+
+.vm-header {
+  padding: 1rem 1.4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border, #EDEAE4);
+}
+.vm-title {
+  font-size: 15px; font-weight: 600;
+  color: var(--text, #18150F);
+  font-family: 'Playfair Display', serif;
+}
+.vm-close {
+  width: 30px; height: 30px;
+  border-radius: 50%; border: none;
+  background: var(--bg, #FAFAF8);
+  color: var(--text2, #6A6560);
+  font-size: 16px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.vm-close:hover { background: var(--border, #EDEAE4); }
+
+/* video embed area */
+.vm-embed {
+  background: #0d0d0d;
+  aspect-ratio: 16/9;
+  display: flex; align-items: center; justify-content: center;
+}
+.vm-placeholder {
+  text-align: center; padding: 2rem;
+}
+.vm-play-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: rgba(232,74,47,.15);
+  border: 2px solid rgba(232,74,47,.4);
+  color: var(--flame, #E84A2F);
+  font-size: 22px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+}
+.vm-placeholder-text {
+  font-size: 15px; color: rgba(255,255,255,.8);
+  font-weight: 500; margin-bottom: 6px;
+}
+.vm-placeholder-sub {
+  font-size: 12px; color: rgba(255,255,255,.4);
+}
+
+/* ── To add a real YouTube embed, replace .vm-embed content with:
+   <iframe width="100%" height="100%"
+     src="https://www.youtube.com/embed/VIDEO_ID?autoplay=1"
+     frameborder="0" allowfullscreen allow="autoplay;encrypted-media">
+   </iframe>
+── */
+
+.vm-footer {
+  padding: 1rem 1.4rem;
+  display: flex; justify-content: flex-end;
+  border-top: 1px solid var(--border, #EDEAE4);
+  background: var(--bg, #FAFAF8);
+}
+.vm-done-btn {
+  padding: 10px 22px;
+  background: #1C9A58; color: white;
+  border: none; border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: background .2s;
+}
+.vm-done-btn:hover:not(:disabled) { background: #157A45; }
+.vm-done-btn:disabled { background: var(--border2, #DDD9D2); color: var(--text3, #AAA49C); cursor: default; }
+
+/* ── RESPONSIVE ───────────────────── */
+@media (max-width: 600px) {
+  .course-hero { padding: 8rem 1.5rem 3rem; }
+  .course-body { padding: 3rem 1.5rem 5rem; }
+  .session-card { flex-direction: column; align-items: flex-start; }
+  .session-card-right { width: 100%; justify-content: space-between; }
+}

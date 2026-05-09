@@ -1,0 +1,12 @@
+node_modules/ 
+dist/ 
+out/ 
+*.exe 
+*.dll 
+*.bin 
+*.7z 
+*.zip 
+*.log 
+*.cache 
+.DS_Store 
+Thumbs.db 

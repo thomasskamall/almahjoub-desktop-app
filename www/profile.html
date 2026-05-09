@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Al Mahjoub – My Profile</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="profile.css"/>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="logo">Al Mahjoub <span class="logo-badge" id="roleBadge">Student</span></div>
+  <div class="nav-btns">
+    <a href="home.html" class="nbtn">← Home</a>
+    <a href="index.html" class="nbtn">Dashboard</a>
+    <button class="nbtn" onclick="doLogout()">Logout</button>
+  </div>
+</nav>
+
+<div class="profile-wrap">
+
+  <!-- LEFT: Avatar card -->
+  <div class="profile-sidebar">
+    <div class="avatar-card">
+      <div class="avatar-circle" id="avatarCircle">?</div>
+      <div class="avatar-name"  id="avatarName">Loading...</div>
+      <div class="avatar-role"  id="avatarRole">Student</div>
+      <div class="avatar-since" id="avatarSince"></div>
+
+      <div class="avatar-stats">
+        <div class="av-stat"><span class="av-num" id="avCourses">0</span><span class="av-lbl">Courses</span></div>
+        <div class="av-stat"><span class="av-num" id="avVideos">0</span><span class="av-lbl">Videos</span></div>
+        <div class="av-stat"><span class="av-num" id="avQuizzes">0</span><span class="av-lbl">Quizzes</span></div>
+      </div>
+
+      <button class="edit-btn" onclick="toggleEdit()">Edit Profile</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: Info + edit -->
+  <div class="profile-main">
+
+    <!-- Info view -->
+    <div id="viewMode">
+      <div class="profile-section-title">Personal Information</div>
+      <div class="info-grid">
+        <div class="info-item"><div class="info-label">Full Name</div><div class="info-value" id="infoName">—</div></div>
+        <div class="info-item"><div class="info-label">Email</div><div class="info-value" id="infoEmail">—</div></div>
+        <div class="info-item"><div class="info-label">Phone</div><div class="info-value" id="infoPhone">—</div></div>
+        <div class="info-item"><div class="info-label">Role</div><div class="info-value" id="infoRole">—</div></div>
+        <div class="info-item"><div class="info-label">Member Since</div><div class="info-value" id="infoSince">—</div></div>
+      </div>
+
+      <div class="profile-section-title" style="margin-top:2rem;">Recent Quiz Results</div>
+      <div id="quizResultsList" class="quiz-results-list">
+        <div class="empty-state">No quizzes taken yet.</div>
+      </div>
+
+      <div class="profile-section-title" style="margin-top:2rem;">Course Progress</div>
+      <div id="progressList" class="progress-list">
+        <div class="empty-state">No courses started yet.</div>
+      </div>
+    </div>
+
+    <!-- Edit form -->
+    <div id="editMode" style="display:none;">
+      <div class="profile-section-title">Edit Profile</div>
+      <div class="edit-form">
+        <div class="fg"><label>Full Name</label><input type="text" id="editName" /></div>
+        <div class="fg"><label>Phone</label><input type="tel" id="editPhone" placeholder="+20 1XX XXX XXXX"/></div>
+        <div style="display:flex;gap:10px;margin-top:1rem;">
+          <button class="sbtn" style="max-width:160px;" onclick="saveProfile()">Save Changes</button>
+          <button class="nbtn" onclick="toggleEdit()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const session = Session.get();
+
+// Redirect if not logged in
+if (!session) { window.location.href = 'index.html'; }
+
+// Fill profile data
+function fillProfile() {
+  const user = session;
+
+  document.getElementById('avatarCircle').textContent = user.avatar || user.name.slice(0,2).toUpperCase();
+  document.getElementById('avatarName').textContent   = user.name;
+  document.getElementById('avatarRole').textContent   = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+  document.getElementById('roleBadge').textContent    = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+
+  const since = user.createdAt ? new Date(user.createdAt).toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'}) : '—';
+  document.getElementById('avatarSince').textContent  = 'Member since ' + since;
+
+  document.getElementById('infoName').textContent  = user.name;
+  document.getElementById('infoEmail').textContent = user.email;
+  document.getElementById('infoPhone').textContent = user.phone || 'Not set';
+  document.getElementById('infoRole').textContent  = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+  document.getElementById('infoSince').textContent = since;
+
+  // Pre-fill edit form
+  document.getElementById('editName').value  = user.name;
+  document.getElementById('editPhone').value = user.phone || '';
+
+  // Stats
+  const stats   = Progress.getStats(user.id);
+  const results = QuizResults.getAllForUser(user.id);
+  document.getElementById('avCourses').textContent  = stats.enrolledCount;
+  document.getElementById('avVideos').textContent   = stats.totalVideos;
+  document.getElementById('avQuizzes').textContent  = results.length;
+
+  // Quiz results
+  if (results.length) {
+    document.getElementById('quizResultsList').innerHTML = results.slice(0,5).map(r => `
+      <div class="result-row">
+        <div class="result-title">${r.quizId ? 'Quiz #' + r.quizId : 'Quiz'}</div>
+        <div class="result-score ${r.percent >= 80 ? 'strong' : r.percent >= 60 ? 'medium' : 'weak'}">${r.percent}%</div>
+        <div class="result-date">${new Date(r.takenAt).toLocaleDateString()}</div>
+      </div>`).join('');
+  }
+
+  // Progress
+  const progList = Progress.getAllForUser(user.id);
+  if (progList.length) {
+    document.getElementById('progressList').innerHTML = progList.map(p => `
+      <div class="prog-row">
+        <div class="prog-name">Course #${p.courseId}</div>
+        <div class="prog-bar-wrap">
+          <div class="prog-bar"><div class="prog-fill" style="width:${p.percent}%"></div></div>
+          <span class="prog-pct">${p.percent}%</span>
+        </div>
+      </div>`).join('');
+  }
+}
+
+fillProfile();
+
+function toggleEdit() {
+  const view = document.getElementById('viewMode');
+  const edit = document.getElementById('editMode');
+  const isEditing = edit.style.display !== 'none';
+  view.style.display = isEditing ? '' : 'none';
+  edit.style.display = isEditing ? 'none' : '';
+}
+
+function saveProfile() {
+  const name  = document.getElementById('editName').value.trim();
+  const phone = document.getElementById('editPhone').value.trim();
+  if (!name) { alert('Name cannot be empty'); return; }
+
+  Users.update(session.email, { name, phone });
+
+  // Update session
+  const updated = { ...Session.get(), name, phone, avatar: name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2) };
+  Session.save(updated);
+
+  window.location.reload();
+}
+
+function doLogout() {
+  Session.clear();
+  window.location.href = 'home.html';
+}
+</script>
+</body>
+</html>

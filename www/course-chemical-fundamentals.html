@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Al Mahjoub – Chemical Fundamentals</title>
+  <link rel="stylesheet" href="home.css"/>
+  <link rel="stylesheet" href="course.css"/>
+</head>
+<body>
+
+<nav class="home-nav">
+  <a href="home.html" class="home-logo">
+    <div class="logo-icon">⚗️</div>
+    <div><div class="logo-text">Al Mahjoub</div><span class="logo-sub">Chemistry</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="grade12.html">← G12 Courses</a></li>
+    <li><a href="my-learning.html">My Learning</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="index.html" class="join-btn" id="joinBtn">Login →</a>
+    <a href="profile.html" class="nav-chip" id="userChip">
+      <div class="chip-avatar" id="chipAvatar">?</div>
+      <span class="chip-name" id="chipName">User</span>
+    </a>
+  </div>
+</nav>
+
+<!-- COURSE HERO -->
+<div class="course-hero" style="background:linear-gradient(135deg,#E84A2F,#A8321F);">
+  <div class="course-hero-inner">
+    <div class="ch-breadcrumb">
+      <a href="grade12.html">Grade 12 STEM</a>
+      <span>›</span>
+      <span>Chemical Fundamentals</span>
+    </div>
+    <div class="ch-icon">⚗️</div>
+    <h1 class="ch-title">Chemical Fundamentals</h1>
+    <p class="ch-sub">Course 01 · 4 Sessions · Al Mahjoub</p>
+    <div class="ch-meta">
+      <div class="ch-meta-item"><span class="ch-meta-num">4</span><span class="ch-meta-lbl">Sessions</span></div>
+      <div class="ch-meta-item"><span class="ch-meta-num" id="doneCount">0</span><span class="ch-meta-lbl">Done</span></div>
+      <div class="ch-meta-item"><span class="ch-meta-num" id="pctCount">0%</span><span class="ch-meta-lbl">Complete</span></div>
+    </div>
+    <!-- progress bar -->
+    <div class="ch-progress-wrap">
+      <div class="ch-progress-bar">
+        <div class="ch-progress-fill" id="heroProgress" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="course-body">
+  <div class="course-inner">
+
+    <div class="sessions-header">
+      <div class="s-eyebrow">Sessions</div>
+      <h2 class="s-heading" style="margin-bottom:0;">Course<br/><em>Content.</em></h2>
+    </div>
+
+    <div class="sessions-list">
+
+      <div class="session-card" id="session-1">
+        <div class="session-card-left">
+          <div class="session-num">01</div>
+          <div class="session-info">
+            <div class="session-title">Session 1</div>
+            <div class="session-sub">Click to watch · ~20 min</div>
+          </div>
+        </div>
+        <div class="session-card-right">
+          <div class="session-status" id="status-1">Not started</div>
+          <button class="session-btn" id="btn-1" onclick="window.location.href='player.html?course=chemical-fundamentals&session=1'">
+            <span class="play-ico">▶</span> Watch
+          </button>
+        </div>
+      </div>
+      <div class="session-card" id="session-2">
+        <div class="session-card-left">
+          <div class="session-num">02</div>
+          <div class="session-info">
+            <div class="session-title">Session 2</div>
+            <div class="session-sub">Click to watch · ~20 min</div>
+          </div>
+        </div>
+        <div class="session-card-right">
+          <div class="session-status" id="status-2">Not started</div>
+          <button class="session-btn" id="btn-2" onclick="window.location.href='player.html?course=chemical-fundamentals&session=2'">
+            <span class="play-ico">▶</span> Watch
+          </button>
+        </div>
+      </div>
+      <div class="session-card" id="session-3">
+        <div class="session-card-left">
+          <div class="session-num">03</div>
+          <div class="session-info">
+            <div class="session-title">Session 3</div>
+            <div class="session-sub">Click to watch · ~20 min</div>
+          </div>
+        </div>
+        <div class="session-card-right">
+          <div class="session-status" id="status-3">Not started</div>
+          <button class="session-btn" id="btn-3" onclick="window.location.href='player.html?course=chemical-fundamentals&session=3'">
+            <span class="play-ico">▶</span> Watch
+          </button>
+        </div>
+      </div>
+      <div class="session-card" id="session-4">
+        <div class="session-card-left">
+          <div class="session-num">04</div>
+          <div class="session-info">
+            <div class="session-title">Session 4</div>
+            <div class="session-sub">Click to watch · ~20 min</div>
+          </div>
+        </div>
+        <div class="session-card-right">
+          <div class="session-status" id="status-4">Not started</div>
+          <button class="session-btn" id="btn-4" onclick="window.location.href='player.html?course=chemical-fundamentals&session=4'">
+            <span class="play-ico">▶</span> Watch
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO MODAL -->
+    <div class="video-modal" id="videoModal">
+      <div class="video-modal-box">
+        <div class="vm-header">
+          <div class="vm-title" id="vmTitle">Session 1</div>
+          <button class="vm-close" onclick="closeSession()">✕</button>
+        </div>
+        <div class="vm-embed">
+          <div class="vm-placeholder">
+            <div class="vm-play-icon">▶</div>
+            <div class="vm-placeholder-text" id="vmText">Session video will play here</div>
+            <div class="vm-placeholder-sub">Add your YouTube or video link in the code</div>
+          </div>
+        </div>
+        <div class="vm-footer">
+          <button class="vm-done-btn" id="vmDoneBtn" onclick="markDone()">Mark as Done ✓</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="home-footer">
+  <div class="footer-logo">Al <em>Mahjoub</em> Chemistry</div>
+  <div class="footer-copy">© 2025 Al Mahjoub. All rights reserved.</div>
+</footer>
+
+<script>
+const COURSE_ID = 'grade12-1';
+const PROGRESS_KEY = 'almahjoub_course_progress';
+
+// ── session state ──────────────────────────────────
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}'); }
+  catch(e) { return {}; }
+}
+function saveProgress(data) {
+  localStorage.setItem(PROGRESS_KEY, JSON.stringify(data));
+}
+function getDone() {
+  const p = getProgress();
+  return p[COURSE_ID] || [];
+}
+function isDone(s) { return getDone().includes(s); }
+
+// ── render all session states ──────────────────────
+function renderSessions() {
+  const done = getDone();
+  for (let s = 1; s <= 4; s++) {
+    const statusEl = document.getElementById('status-' + s);
+    const btnEl    = document.getElementById('btn-' + s);
+    const card     = document.getElementById('session-' + s);
+    if (isDone(s)) {
+      statusEl.textContent = 'Done ✓';
+      statusEl.className   = 'session-status done';
+      btnEl.innerHTML      = '<span class="play-ico">▶</span> Rewatch';
+      btnEl.className      = 'session-btn rewatched';
+      card.classList.add('completed');
+    } else {
+      statusEl.textContent = s <= done.length + 1 ? 'Not started' : 'Locked';
+      statusEl.className   = 'session-status';
+      btnEl.innerHTML      = '<span class="play-ico">▶</span> Watch';
+      btnEl.className      = 'session-btn';
+      card.classList.remove('completed');
+    }
+  }
+  // update hero stats
+  const pct = Math.round((done.length / 4) * 100);
+  document.getElementById('doneCount').textContent    = done.length;
+  document.getElementById('pctCount').textContent     = pct + '%';
+  document.getElementById('heroProgress').style.width = pct + '%';
+}
+
+// ── open/close session modal ───────────────────────
+let currentSession = null;
+function openSession(s) {
+  currentSession = s;
+  document.getElementById('vmTitle').textContent = 'Session ' + s + ' — Chemical Fundamentals';
+  document.getElementById('vmText').textContent  = 'Chemical Fundamentals · Session ' + s;
+  const doneBtn = document.getElementById('vmDoneBtn');
+  doneBtn.textContent = isDone(s) ? 'Already Done ✓' : 'Mark as Done ✓';
+  doneBtn.disabled    = isDone(s);
+  document.getElementById('videoModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeSession() {
+  document.getElementById('videoModal').classList.remove('open');
+  document.body.style.overflow = '';
+  currentSession = null;
+}
+function markDone() {
+  if (!currentSession) return;
+  const p    = getProgress();
+  const done = p[COURSE_ID] || [];
+  if (!done.includes(currentSession)) done.push(currentSession);
+  p[COURSE_ID] = done;
+  saveProgress(p);
+  renderSessions();
+  document.getElementById('vmDoneBtn').textContent = 'Already Done ✓';
+  document.getElementById('vmDoneBtn').disabled    = true;
+  // update enrolled progress in almahjoub_enrolled
+  try {
+    const list = JSON.parse(localStorage.getItem('almahjoub_enrolled') || '[]');
+    const c    = list.find(x => x.id === 'grade12-1');
+    if (c) { c.progress = Math.round((done.length / 4) * 100); }
+    localStorage.setItem('almahjoub_enrolled', JSON.stringify(list));
+  } catch(e) {}
+}
+
+// close modal on backdrop click
+document.getElementById('videoModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('videoModal')) closeSession();
+});
+
+// ── nav session ────────────────────────────────────
+(function () {
+  try {
+    const s = JSON.parse(localStorage.getItem('almahjoub_session') || '{}');
+    if (s && s.id) {
+      document.getElementById('joinBtn').style.display = 'none';
+      const chip = document.getElementById('userChip');
+      chip.style.display = 'flex';
+      const first = s.name.split(' ')[0];
+      document.getElementById('chipName').textContent   = first;
+      document.getElementById('chipAvatar').textContent = s.avatar || first.slice(0,2).toUpperCase();
+    }
+  } catch(e) {}
+  renderSessions();
+})();
+</script>
+</body>
+</html>

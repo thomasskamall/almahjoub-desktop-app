@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - Al Mahjoub</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    /* تنسيق خاص بصفحة الإعدادات */
+    .settings-section {
+      padding: 9rem 3rem 5rem;
+      max-width: 900px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    .settings-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 2rem;
+      letter-spacing: -1.5px;
+    }
+
+    .settings-title em {
+      color: var(--flame);
+      font-style: normal;
+    }
+
+    .settings-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--sh-sm);
+    }
+
+    .settings-group h2 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--flame-light);
+      display: inline-block;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .setting-info {
+      flex: 1;
+    }
+
+    .setting-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .setting-desc {
+      font-size: 12px;
+      color: var(--text3);
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 26px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--border2);
+      transition: 0.3s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--flame);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    /* Select dropdown */
+    .setting-select {
+      padding: 8px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border2);
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .setting-select:hover {
+      border-color: var(--flame);
+    }
+
+    /* Buttons */
+    .setting-btn {
+      padding: 8px 20px;
+      background: var(--flame-light);
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--flame-dark);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .setting-btn:hover {
+      background: var(--flame);
+      color: white;
+      transform: translateY(-1px);
+    }
+
+    .logout-btn {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .logout-btn:hover {
+      background: #dc2626;
+      color: white;
+    }
+
+    .version-badge {
+      padding: 6px 14px;
+      background: var(--flame-light);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--flame-dark);
+    }
+
+    /* Dark mode كامل */
+    body.dark-mode {
+      background: #0a0a0a !important;
+    }
+    
+    body.dark-mode .settings-group {
+      background: #1a1a1a;
+      border-color: #333;
+    }
+    
+    body.dark-mode .setting-item {
+      border-color: #333;
+    }
+    
+    body.dark-mode .setting-select {
+      background: #2a2a2a;
+      border-color: #444;
+      color: #ffffff;
+    }
+    
+    body.dark-mode .version-badge {
+      background: #2a2a2a;
+      color: var(--flame-mid);
+    }
+    
+    body.dark-mode .settings-title {
+      color: #ffffff;
+    }
+    
+    body.dark-mode .settings-group h2 {
+      color: #ffffff;
+    }
+    
+    body.dark-mode .setting-label {
+      color: #ffffff;
+    }
+    
+    body.dark-mode .setting-desc {
+      color: #aaaaaa;
+    }
+    
+    body.dark-mode .setting-btn {
+      background: #2a2a2a;
+      color: #ffffff;
+    }
+    
+    body.dark-mode .setting-btn:hover {
+      background: var(--flame);
+    }
+    
+    body.dark-mode .logout-btn {
+      background: #3a1a1a;
+      color: #ff6666;
+    }
+    
+    body.dark-mode .logout-btn:hover {
+      background: #dc2626;
+      color: white;
+    }
+    
+    body.dark-mode .home-nav {
+      background: rgba(0, 0, 0, 0.96) !important;
+    }
+    
+    body.dark-mode .join-btn {
+      background: #1a1a1a;
+      color: white;
+      border: 1px solid #333;
+    }
+    @media (max-width: 768px) {
+      .settings-section {
+        padding: 8rem 1.5rem 3rem;
+      }
+      .settings-title {
+        font-size: 32px;
+      }
+      .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .switch, .setting-select, .setting-btn {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- نفس الهيدر بتاع باقي الصفحات -->
+<nav class="home-nav">
+  <a href="home.html" class="home-logo">
+    <div class="logo-icon">⚗️</div>
+    <div>
+      <div class="logo-text">Al Mahjoub</div>
+      <span class="logo-sub">Chemistry</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="home.html#why">Why Us</a></li>
+    <li><a href="home.html#plans">Plans</a></li>
+    <li><a href="home.html#reviews">Reviews</a></li>
+    <li><a href="home.html#contact">Contact</a></li>
+    <li><a href="settings.html" style="color:var(--flame);">Settings</a></li>
+  </ul>
+
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="index.html" class="join-btn" id="joinBtn">View Plan →</a>
+    <a href="profile.html" class="nav-chip" id="userChip">
+      <div class="chip-avatar" id="chipAvatar">?</div>
+      <span class="chip-name" id="chipName">User</span>
+    </a>
+  </div>
+</nav>
+
+<!-- محتوى صفحة الإعدادات -->
+<section class="settings-section">
+  <h1 class="settings-title">⚙️ <em>Settings</em></h1>
+  
+  <div class="settings-group">
+    <h2>Appearance</h2>
+    
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label">🌙 Dark Mode</span>
+        <span class="setting-desc">Switch between light and dark theme</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="darkModeToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label">🎨 Navbar Color</span>
+        <span class="setting-desc">Choose header color</span>
+      </div>
+      <select id="navbarColor" class="setting-select">
+        <option value="blue">Blue</option>
+        <option value="orange">Orange</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <h2>Notifications</h2>
+    
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label">🔔 Push Notifications</span>
+        <span class="setting-desc">Get updates about new courses</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="notifToggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <h2>Account</h2>
+    
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label">👤 Profile Information</span>
+        <span class="setting-desc">Edit your name, email, and grade</span>
+      </div>
+      <button class="setting-btn" onclick="location.href='profile.html'">Edit →</button>
+    </div>
+
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label">🔒 Change Password</span>
+        <span class="setting-desc">Update your password</span>
+      </div>
+      <button class="setting-btn" id="changePwdBtn">Change →</button>
+    </div>
+
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label">🚪 Logout</span>
+        <span class="setting-desc">Sign out of your account</span>
+      </div>
+      <button class="setting-btn logout-btn" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <h2>About</h2>
+    
+    <div class="setting-item">
+      <div class="setting-info">
+        <span class="setting-label">ℹ️ App Version</span>
+        <span class="setting-desc">Current version of Al Mahjoub</span>
+      </div>
+      <span class="version-badge">v2.0.0</span>
+    </div>
+  </div>
+</section>
+
+<script>
+// Load saved settings
+function loadSettings() {
+  const darkMode = localStorage.getItem('darkMode') === 'true';
+  const navbarColor = localStorage.getItem('navbarColor') || 'blue';
+  const notifications = localStorage.getItem('notifications') === 'true';
+  
+  const darkToggle = document.getElementById('darkModeToggle');
+  const colorSelect = document.getElementById('navbarColor');
+  const notifToggle = document.getElementById('notifToggle');
+  
+  if (darkToggle) darkToggle.checked = darkMode;
+  if (colorSelect) colorSelect.value = navbarColor;
+  if (notifToggle) notifToggle.checked = notifications;
+  
+  applyDarkMode(darkMode);
+  applyNavbarColor(navbarColor);
+}
+
+// Apply dark mode
+function applyDarkMode(enabled) {
+  if (enabled) {
+    document.body.classList.add('dark-mode');
+  } else {
+    document.body.classList.remove('dark-mode');
+  }
+}
+
+// Apply navbar color
+function applyNavbarColor(color) {
+  const nav = document.querySelector('.home-nav');
+  if (!nav) return;
+  
+  if (color === 'blue') {
+    nav.style.background = 'rgba(30, 58, 95, 0.96)';
+    nav.style.boxShadow = '0 8px 32px rgba(30, 58, 95, 0.30)';
+  } else if (color === 'orange') {
+    nav.style.background = 'rgba(232, 74, 47, 0.96)';
+    nav.style.boxShadow = '0 8px 32px rgba(232, 74, 47, 0.30)';
+  } else if (color === 'dark') {
+    nav.style.background = 'rgba(0, 0, 0, 0.96)';
+    nav.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.30)';
+  }
+}
+
+// Event listeners
+const darkToggle = document.getElementById('darkModeToggle');
+if (darkToggle) {
+  darkToggle.addEventListener('change', (e) => {
+    localStorage.setItem('darkMode', e.target.checked);
+    applyDarkMode(e.target.checked);
+  });
+}
+
+const colorSelect = document.getElementById('navbarColor');
+if (colorSelect) {
+  colorSelect.addEventListener('change', (e) => {
+    localStorage.setItem('navbarColor', e.target.value);
+    applyNavbarColor(e.target.value);
+  });
+}
+
+const notifToggle = document.getElementById('notifToggle');
+if (notifToggle) {
+  notifToggle.addEventListener('change', (e) => {
+    localStorage.setItem('notifications', e.target.checked);
+    if (e.target.checked) {
+      alert('✨ Notifications would be enabled in the full version!');
+    }
+  });
+}
+
+const logoutBtn = document.getElementById('logoutBtn');
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', () => {
+    localStorage.removeItem('almahjoub_session');
+    window.location.href = 'index.html';
+  });
+}
+
+const changePwdBtn = document.getElementById('changePwdBtn');
+if (changePwdBtn) {
+  changePwdBtn.addEventListener('click', () => {
+    alert('🔐 Password change feature will be available soon!');
+  });
+}
+
+// Load settings on page load
+loadSettings();
+
+// User data from localStorage
+try {
+  const session = JSON.parse(localStorage.getItem('almahjoub_session') || '{}');
+  if (session && session.name) {
+    const first = session.name.split(' ')[0];
+    const chipName = document.getElementById('chipName');
+    const chipAvatar = document.getElementById('chipAvatar');
+    const userChip = document.getElementById('userChip');
+    const joinBtn = document.getElementById('joinBtn');
+    
+    if (chipName) chipName.textContent = first;
+    if (chipAvatar) chipAvatar.textContent = session.avatar || first.slice(0,2).toUpperCase();
+    if (userChip) userChip.style.display = 'flex';
+    if (joinBtn) joinBtn.style.display = 'none';
+  }
+} catch(e) {}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Al Mahjoub – Chemistry Platform</title>
+  <link rel="stylesheet" href="home.css"/>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="home-nav">
+  <a href="home.html" class="home-logo">
+    <div class="logo-icon">⚗️</div>
+    <div>
+      <div class="logo-text">Al Mahjoub</div>
+      <span class="logo-sub">Chemistry</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#plans">Plans</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+      <li><a href="settings.html">Settings</a></li>
+  </ul>
+
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="index.html" class="join-btn" id="joinBtn">View Plan →</a>
+    <a href="profile.html" class="nav-chip" id="userChip">
+      <div class="chip-avatar" id="chipAvatar">?</div>
+      <span class="chip-name" id="chipName">User</span>
+    </a>
+  </div>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="glow-tr"></div>
+  <div class="glow-bl"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        Chemistry · 12 Courses · 350 EGP each
+      </div>
+
+      <h1 class="hero-title">
+        Master<br/>
+        <span class="outline">General</span><br/>
+        <span class="flame-word">Chemistry.</span>
+      </h1>
+
+      <p class="hero-desc">
+        A complete, structured chemistry curriculum taught by Al Mahjoub —
+        from Chemical Fundamentals all the way to Organic Chemistry.
+        Built for STEM and Thanwia students who want real exam results.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="index.html" class="btn-primary">View Plan →</a>
+        <button class="btn-outline" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">
+          View Plans
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hs-item">
+          <span class="hs-num" id="cntStudents">0</span>
+          <span class="hs-lbl">Students</span>
+        </div>
+        <div class="hs-item">
+          <span class="hs-num">12</span>
+          <span class="hs-lbl">Courses</span>
+        </div>
+        <div class="hs-item">
+          <span class="hs-num">350</span>
+          <span class="hs-lbl">EGP / Course</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Atom visual -->
+    <div class="hero-scene">
+      <div class="atom-wrap">
+        <div class="atom-core">⚗️</div>
+
+        <div class="orbit orbit-1"><div class="electron"></div></div>
+        <div class="orbit orbit-2"><div class="electron"></div></div>
+        <div class="orbit orbit-3"><div class="electron"></div></div>
+
+        <div class="atom-float af-1">
+          <div class="af-label">Top Score</div>
+          <div class="af-val">98%</div>
+          <div class="af-sub">Organic Chemistry</div>
+        </div>
+
+        <div class="atom-float af-2">
+          <div class="af-label">Enrolled</div>
+          <div class="af-val" id="floatStudents">0</div>
+          <div class="af-sub">Students learning now</div>
+        </div>
+
+        <div class="atom-float af-3">
+          <div class="af-label">Courses</div>
+          <div class="af-val">12</div>
+          <div class="af-sub">Full curriculum</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll<div class="scroll-arrow"></div></div>
+</section>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="strip">
+  <div class="strip-track">
+    <div class="strip-item"><span class="strip-dot">●</span> Chemical Fundamentals</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Stoichiometry</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Solutions</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Thermochemistry</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Gases</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Periodicity</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Bonding</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Kinetics</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Chemical Equilibrium</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Acid & Base Equilibria</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Electrochemistry</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Organic Chemistry</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Chemical Fundamentals</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Stoichiometry</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Solutions</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Thermochemistry</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Gases</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Periodicity</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Bonding</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Kinetics</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Chemical Equilibrium</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Acid & Base Equilibria</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Electrochemistry</div>
+    <div class="strip-item"><span class="strip-dot">●</span> Organic Chemistry</div>
+  </div>
+</div>
+
+<!-- ══════════ WHY US ══════════ -->
+<section class="features" id="why">
+  <div class="s-eyebrow">Why Al Mahjoub Chemistry</div>
+  <h2 class="s-heading">Everything you need<br/><em>to ace chemistry.</em></h2>
+  <div class="feat-grid">
+    <div class="feat-item"><div class="feat-ico">🎬</div><div class="feat-name">Clear Video Explanations</div><div class="feat-body">Every topic explained step by step — from basic definitions to complex problem solving, in a way that actually sticks before your exam.</div></div>
+    <div class="feat-item"><div class="feat-ico">📝</div><div class="feat-name">Exam-Style Quizzes</div><div class="feat-body">Practice after every lesson with quizzes designed to mirror real STEM and Thanwia exam questions — no surprises on exam day.</div></div>
+    <div class="feat-item"><div class="feat-ico">📈</div><div class="feat-name">Track Every Topic</div><div class="feat-body">Know exactly where you stand in each chapter — see what you've mastered and what still needs work before it's too late.</div></div>
+    <div class="feat-item"><div class="feat-ico">⚗️</div><div class="feat-name">Complete Curriculum</div><div class="feat-body">12 courses covering the full general chemistry syllabus in the correct order — Chemical Fundamentals through Organic Chemistry.</div></div>
+    <div class="feat-item"><div class="feat-ico">💰</div><div class="feat-name">350 EGP Per Course</div><div class="feat-body">Enroll in individual courses or the full plan — affordable pricing so every student gets access to quality chemistry education.</div></div>
+    <div class="feat-item"><div class="feat-ico">🏆</div><div class="feat-name">Completion Certificates</div><div class="feat-body">Finish a course and earn a certificate — proof of your commitment and effort that you can keep and share.</div></div>
+  </div>
+</section>
+
+<!-- ══════════ PLANS ══════════ -->
+<section class="plans-sec" id="plans">
+  <div class="plans-inner">
+    <div class="plans-hdr">
+      <div>
+        <div class="s-eyebrow">Offered Plans</div>
+        <h2 class="s-heading" style="margin-bottom:0;">The Curriculum.<br/><em>Your Grade.</em></h2>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:13px;color:var(--text3);margin-bottom:4px;">Price per course</div>
+        <div style="font-size:30px;font-weight:900;font-family:'Playfair Display',serif;color:var(--flame);">350 <span style="font-size:16px;font-weight:400;color:var(--text2);">EGP</span></div>
+      </div>
+    </div>
+
+    <div class="plans-grid">
+
+      <!-- Grade 10 STEM -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-grade">Grade 10 · STEM</div>
+          <div class="plan-name">Foundation Year</div>
+          <div class="plan-desc">Core chemistry concepts to build a strong base for advanced topics.</div>
+        </div>
+        <div class="plan-price">
+          <span class="plan-amt">350</span>
+          <span class="plan-unit">EGP / course</span>
+        </div>
+        <div class="plan-courses">
+          <div class="plan-course-item">L.O 1</div>
+          <div class="plan-course-item">L.O 2</div>
+          <div class="plan-course-item">L.O 3</div>
+          <div class="plan-course-item">L.O 4</div>
+          <div class="plan-course-item">L.O 5</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 6</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 7</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 8</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 9</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 10</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 11</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 12</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 13</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 14</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 15</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 16</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 17</div>
+        </div>
+      <button class="plan-toggle-btn" onclick="togglePlan(this)">Full Curriculum ▼</button>
+      <a href="grade10.html" class="plan-enroll" style="">View Plan →</a>
+      </div>
+
+      <!-- Grade 11 STEM -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-grade">Grade 11 · STEM</div>
+          <div class="plan-name">Intermediate Year</div>
+          <div class="plan-desc">Deeper into reactions, energy, and the behavior of matter.</div>
+        </div>
+        <div class="plan-price">
+          <span class="plan-amt">350</span>
+          <span class="plan-unit">EGP / course</span>
+        </div>
+        <div class="plan-courses">
+          <div class="plan-course-item">L.O 1</div>
+          <div class="plan-course-item">L.O 2</div>
+          <div class="plan-course-item">L.O 3</div>
+          <div class="plan-course-item">L.O 4</div>
+          <div class="plan-course-item">L.O 5</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 6</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 7</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 8</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 9</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 10</div>
+          <div class="plan-course-item plan-extra" style="display:none;">L.O 11</div>
+        </div>
+      <button class="plan-toggle-btn" onclick="togglePlan(this)">Full Curriculum ▼</button>
+      <a href="grade11.html" class="plan-enroll" style="">View Plan →</a>
+      </div>
+
+      <!-- Grade 12 STEM -->
+      <div class="plan-card" style="border-color:var(--flame-mid);box-shadow:0 8px 32px rgba(232,74,47,.15);">
+        <div class="plan-header" style="background:linear-gradient(135deg,var(--flame-light),#fff);">
+          <div class="plan-grade" style="color:var(--flame-dark);">Grade 12 · STEM ⭐</div>
+          <div class="plan-name">Final Year — Full Curriculum</div>
+          <div class="plan-desc">All 12 courses covering the complete chemistry syllabus for final exams.</div>
+        </div>
+        <div class="plan-price" style="background:var(--flame);display:flex;align-items:baseline;gap:4px;">
+          <span class="plan-amt" style="color:white;">350</span>
+          <span class="plan-unit" style="color:rgba(255,255,255,.8);">EGP / course</span>
+        </div>
+        <div class="plan-courses">
+          <div class="plan-course-item">Chemical Fundamentals</div>
+          <div class="plan-course-item">Stoichiometry</div>
+          <div class="plan-course-item">Solutions</div>
+          <div class="plan-course-item">Thermochemistry</div>
+          <div class="plan-course-item">Gases</div>
+          <div class="plan-course-item plan-extra" style="display:none;">Periodicity</div>
+          <div class="plan-course-item plan-extra" style="display:none;">Bonding</div>
+          <div class="plan-course-item plan-extra" style="display:none;">Kinetics</div>
+          <div class="plan-course-item plan-extra" style="display:none;">Chemical Equilibrium</div>
+          <div class="plan-course-item plan-extra" style="display:none;">Acid & Base Equilibria</div>
+          <div class="plan-course-item plan-extra" style="display:none;">Electrochemistry</div>
+          <div class="plan-course-item plan-extra" style="display:none;">Organic Chemistry</div>
+        </div>
+      <a href="grade12.html" class="plan-enroll" style="background:var(--flame-dark);">View Plan →</a>
+      </div>
+
+      <!-- General Thanwia -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-grade">General Thanwia</div>
+          <div class="plan-name">Thanwia Amma</div>
+          <div class="plan-desc">Focused chemistry for the national Thanwia Amma exam.</div>
+        </div>
+        <div class="plan-price">
+          <span class="plan-amt">350</span>
+          <span class="plan-unit">EGP / course</span>
+        </div>
+        <div class="plan-courses">
+          <div class="plan-course-item">Chapter One (Transition Elements)</div>
+          <div class="plan-course-item">Chapter Two</div>
+          <div class="plan-course-item">Chapter Three</div>
+          <div class="plan-course-item">Chapter Four</div>
+          <div class="plan-course-item">Chapter Five</div>
+        </div>
+      <a href="thanwia.html" class="plan-enroll" style="">View Plan →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ REVIEWS ══════════ -->
+<section class="reviews-sec" id="reviews">
+  <div class="s-eyebrow">What Students Say</div>
+  <h2 class="s-heading">Real results,<br/><em>real students.</em></h2>
+
+  <div class="reviews-list" id="reviewsList">
+    <div class="no-reviews" id="noReviews">No reviews yet — be the first to share your experience!</div>
+  </div>
+
+  <!-- Add review -->
+  <div id="addReviewBox">
+    <!-- shown if logged in -->
+    <div class="add-review-box" id="reviewForm" style="display:none;">
+      <div class="add-review-title">Leave a Review</div>
+      <div class="star-picker" id="starPicker">
+        <button class="star-btn" data-val="1" onclick="setStar(1)">★</button>
+        <button class="star-btn" data-val="2" onclick="setStar(2)">★</button>
+        <button class="star-btn" data-val="3" onclick="setStar(3)">★</button>
+        <button class="star-btn" data-val="4" onclick="setStar(4)">★</button>
+        <button class="star-btn" data-val="5" onclick="setStar(5)">★</button>
+      </div>
+      <textarea class="review-input" id="reviewText" rows="3" placeholder="Share your experience with Al Mahjoub chemistry courses..."></textarea>
+      <br/>
+      <button class="review-submit" onclick="submitReview()">Post Review</button>
+    </div>
+    <!-- shown if not logged in -->
+    <div class="login-to-review" id="loginToReview">
+      <a href="index.html">Login</a> or <a href="index.html">Sign up</a> to leave a review.
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VIDEO LIBRARY (الدروس المسجلة) ══════════ -->
+<section class="videos-section" id="videosSection">
+  <div class="s-eyebrow">📹 Course Library</div>
+  <h2 class="s-heading">All <em>Recorded Lessons</em></h2>
+  <div id="videosList" class="videos-grid">
+    <div class="loading">📡 جاري تحميل الدروس...</div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="contact-sec" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="contact-label">Get in Touch</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text);">Al <em style="color:var(--flame);font-style:normal;">Mahjoub</em> Chemistry</div>
+    </div>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-ico">📱</div>
+        <div>
+          <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;">Phone / WhatsApp</div>
+          <div class="contact-info"><a href="tel:+201211745067">+20 121 174 5067</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">✉️</div>
+        <div>
+          <div style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;">Email</div>
+          <div class="contact-info"><a href="mailto:Tomaskamalkamel@gmail.com">Tomaskamalkamel@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-sec">
+  <div class="cta-inner">
+    <div class="s-eyebrow" style="color:var(--flame-mid);">Start today</div>
+    <h2 class="cta-title">Chemistry made<br/><em>simple.</em></h2>
+    <p class="cta-sub">12 courses. 350 EGP each. Taught by Al Mahjoub — enroll now.</p>
+    <a href="index.html" class="btn-primary" style="font-size:15px;padding:15px 38px;">View Plan →</a>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="home-footer">
+  <div class="footer-logo">Al <em>Mahjoub</em> Chemistry</div>
+  <div class="footer-copy">© 2025 Al Mahjoub. All rights reserved.</div>
+</footer>
+
+<script>
+const REVIEWS_KEY = 'almahjoub_reviews';
+let selectedStars = 0;
+let currentUser   = null;
+
+// ── INIT ───────────────────────────────────────────
+(function init() {
+  // session
+  try {
+    const s = JSON.parse(localStorage.getItem('almahjoub_session') || '{}');
+    if (s && s.id) {
+      currentUser = s;
+      document.getElementById('joinBtn').style.display  = 'none';
+      const chip = document.getElementById('userChip');
+      chip.style.display = 'flex';
+      const first = s.name.split(' ')[0];
+      document.getElementById('chipName').textContent   = first;
+      document.getElementById('chipAvatar').textContent = s.avatar || first.slice(0,2).toUpperCase();
+      // show review form
+      document.getElementById('reviewForm').style.display    = '';
+      document.getElementById('loginToReview').style.display = 'none';
+    }
+  } catch(e) {}
+
+  // real student count
+  try {
+    const users = JSON.parse(localStorage.getItem('almahjoub_users') || '{}');
+    const count = Object.keys(users).length;
+    document.getElementById('cntStudents').textContent  = count;
+    document.getElementById('floatStudents').textContent = count;
+  } catch(e) {}
+
+  // load reviews
+  loadReviews();
+})();
+
+// ── REVIEWS ───────────────────────────────────────
+function loadReviews() {
+  const list = getReviews();
+  const container = document.getElementById('reviewsList');
+  const noRev     = document.getElementById('noReviews');
+
+  if (!list.length) {
+    noRev.style.display = '';
+    return;
+  }
+  noRev.style.display = 'none';
+
+  // latest first
+  container.innerHTML = list.slice().reverse().map((r, i) => `
+    <div class="r-card" style="transition-delay:${i * 60}ms;">
+      <div class="r-card-top">
+        <div class="r-author">
+          <div class="r-avatar">${r.avatar}</div>
+          <div>
+            <div class="r-name">${r.name}</div>
+            <div class="r-grade">${r.grade || 'Student'}</div>
+          </div>
+        </div>
+        <div class="r-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
+      </div>
+      <div class="r-text">"${r.text}"</div>
+      <div class="r-date">${new Date(r.date).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'})}</div>
+    </div>`).join('');
+
+  // reveal
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.r-card').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 50);
+    });
+  });
+}
+
+function getReviews() {
+  try { return JSON.parse(localStorage.getItem(REVIEWS_KEY) || '[]'); }
+  catch(e) { return []; }
+}
+
+function setStar(n) {
+  selectedStars = n;
+  document.querySelectorAll('.star-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', i < n);
+  });
+}
+
+function submitReview() {
+  const text = document.getElementById('reviewText').value.trim();
+  if (!selectedStars) { alert('Please select a star rating.'); return; }
+  if (!text)           { alert('Please write something about your experience.'); return; }
+  if (!currentUser)    { alert('Please login first.'); return; }
+
+  const reviews = getReviews();
+  reviews.push({
+    name:   currentUser.name,
+    avatar: currentUser.avatar || currentUser.name.slice(0,2).toUpperCase(),
+    grade:  currentUser.grade  || 'Student',
+    stars:  selectedStars,
+    text,
+    date:   new Date().toISOString(),
+  });
+  localStorage.setItem(REVIEWS_KEY, JSON.stringify(reviews));
+
+  // reset form
+  document.getElementById('reviewText').value = '';
+  setStar(0);
+  loadReviews();
+}
+
+
+// ── PLAN TOGGLE ───────────────────────────────────
+function togglePlan(btn) {
+  const card   = btn.closest('.plan-card');
+  const extras = card.querySelectorAll('.plan-extra');
+  const open   = extras[0] && extras[0].style.display !== 'none';
+  extras.forEach(el => el.style.display = open ? 'none' : 'flex');
+  btn.textContent = open ? 'Full Curriculum ▼' : 'Show Less ▲';
+}
+
+// ── SCROLL REVEAL ──────────────────────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const i = Array.from(e.target.parentElement.children).indexOf(e.target);
+    e.target.style.transitionDelay = (i * 70) + 'ms';
+    e.target.classList.add('visible');
+    io.unobserve(e.target);
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.feat-item, .plan-card').forEach(el => io.observe(el));
+
+// ── NAV ACTIVE ─────────────────────────────────────
+window.addEventListener('scroll', () => {
+  let cur = '';
+  document.querySelectorAll('section[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) cur = s.id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + cur ? 'white' : '';
+  });
+});
+</script>
+<script>
+// تطبيق Dark Mode على home.html من الإعدادات
+function applyDarkMode() {
+  const darkMode = localStorage.getItem('darkMode') === 'true';
+  if (darkMode) {
+    document.body.classList.add('dark-mode');
+  } else {
+    document.body.classList.remove('dark-mode');
+  }
+}
+
+// تطبيق لون الهيدر
+function applyNavbarColor() {
+  const nav = document.querySelector('.home-nav');
+  if (!nav) return;
+  const color = localStorage.getItem('navbarColor') || 'blue';
+  
+  if (color === 'blue') {
+    nav.style.background = 'rgba(30, 58, 95, 0.96)';
+    nav.style.boxShadow = '0 8px 32px rgba(30, 58, 95, 0.30)';
+  } else if (color === 'orange') {
+    nav.style.background = 'rgba(232, 74, 47, 0.96)';
+    nav.style.boxShadow = '0 8px 32px rgba(232, 74, 47, 0.30)';
+  } else if (color === 'dark') {
+    nav.style.background = 'rgba(0, 0, 0, 0.96)';
+    nav.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.30)';
+  }
+}
+
+// تشغيل عند تحميل الصفحة
+applyDarkMode();
+applyNavbarColor();
+
+// مراقبة تغييرات localStorage (لو اتعملت من صفحة تانية)
+window.addEventListener('storage', (e) => {
+  if (e.key === 'darkMode') {
+    applyDarkMode();
+  }
+  if (e.key === 'navbarColor') {
+    applyNavbarColor();
+  }
+});
+</script>
+
+<script>
+// ========== جلب وعرض الفيديوهات من Google Drive ==========
+const VIDEOS_API_URL = "https://drive.google.com/uc?export=download&id=1MD_pf0pDVvnSAJAhGrijEMTiQEgLcDPA";
+
+async function loadVideosFromDrive() {
+  const container = document.getElementById('videosList');
+  if (!container) return;
+
+  container.innerHTML = '<div class="loading">📡 جاري تحميل المكتبة...</div>';
+
+  try {
+    const response = await fetch(VIDEOS_API_URL);
+    if (!response.ok) throw new Error('فشل التحميل');
+    const data = await response.json();
+
+    if (!data.videos || data.videos.length === 0) {
+      container.innerHTML = '<div class="no-videos">📭 لا توجد فيديوهات حالياً</div>';
+      return;
+    }
+
+    // عرض الفيديوهات على شكل بطاقات
+    container.innerHTML = data.videos.map(video => `
+      <div class="video-card" onclick="playThisVideo('${video.url}', '${video.title}')">
+        <div class="video-thumb">
+          <div class="play-icon">▶</div>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">${escapeHtml(video.title)}</h3>
+          <div class="video-meta">
+            <span>⏱️ ${video.duration || '--'}</span>
+            <span>📅 ${video.date || '---'}</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+  } catch (error) {
+    console.error(error);
+    container.innerHTML = '<div class="error">⚠️ فشل تحميل الدروس. تأكد من اتصالك بالإنترنت.</div>';
+  }
+}
+
+// دالة مساعدة لتنظيف النصوص
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  });
+}
+
+// دالة تشغيل الفيديو (تنتقل إلى player.html)
+function playThisVideo(videoUrl, videoTitle) {
+  if (!videoUrl) {
+    alert('⚠️ رابط هذا الفيديو غير متوفر حالياً.');
+    return;
+  }
+  localStorage.setItem('currentVideoUrl', videoUrl);
+  localStorage.setItem('currentVideoTitle', videoTitle);
+  window.location.href = 'player.html';
+}
+
+// تشغيل التحميل عند اكتمال تحميل الصفحة
+document.addEventListener('DOMContentLoaded', loadVideosFromDrive);
+</script>
+
+</body>
+</html>

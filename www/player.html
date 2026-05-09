@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Al Mahjoub – Video Player</title>
+  <link rel="stylesheet" href="home.css"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{background:#FAFAF8;font-family:'DM Sans',sans-serif;color:#18150F;min-height:100vh;}
+
+    /* ── TOP BAR ── */
+    .player-topbar{
+      position:fixed;top:0;left:0;right:0;z-index:200;
+      height:58px;
+      background:rgba(232,74,47,.97);
+      backdrop-filter:blur(16px);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 1.5rem;gap:1rem;
+      box-shadow:0 2px 16px rgba(232,74,47,.3);
+    }
+    .tb-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1;}
+    .tb-back{
+      display:flex;align-items:center;gap:6px;
+      font-size:13px;color:rgba(255,255,255,.85);
+      text-decoration:none;padding:7px 12px;
+      border-radius:8px;border:1px solid rgba(255,255,255,.2);
+      background:rgba(255,255,255,.1);
+      transition:all .2s;white-space:nowrap;flex-shrink:0;
+    }
+    .tb-back:hover{background:rgba(255,255,255,.2);color:white;}
+    .tb-divider{width:1px;height:20px;background:rgba(255,255,255,.2);flex-shrink:0;}
+    .tb-crumbs{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;}
+    .tb-course-name{font-size:13px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .tb-sep{color:rgba(255,255,255,.3);font-size:12px;flex-shrink:0;}
+    .tb-session-name{font-size:13px;font-weight:600;color:white;white-space:nowrap;}
+    .tb-logo{
+      font-family:'Playfair Display',serif;
+      font-size:17px;font-weight:900;
+      color:white;text-decoration:none;
+      white-space:nowrap;flex-shrink:0;
+    }
+
+    /* ── LAYOUT ── */
+    .player-layout{
+      display:grid;
+      grid-template-columns:1fr 300px;
+      min-height:100vh;
+      padding-top:58px;
+    }
+
+    /* ── VIDEO COLUMN ── */
+    .video-col{display:flex;flex-direction:column;background:#fff;}
+
+    .video-area{
+      position:relative;background:#111;
+      aspect-ratio:16/9;width:100%;
+    }
+    #videoFrame{width:100%;height:100%;border:none;display:block;}
+    #videoTag{width:100%;height:100%;background:#000;display:none;}
+
+    /* placeholder */
+    .video-placeholder{
+      position:absolute;inset:0;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:linear-gradient(135deg,#1a0a06,#2d120a);
+      gap:14px;
+    }
+    .vp-ring{
+      width:88px;height:88px;border-radius:50%;
+      border:2px solid rgba(232,74,47,.4);
+      background:rgba(232,74,47,.1);
+      display:flex;align-items:center;justify-content:center;
+      font-size:32px;
+      animation:vpPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes vpPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,74,47,.3);}50%{box-shadow:0 0 0 16px rgba(232,74,47,0);}}
+    .vp-title{font-size:16px;color:rgba(255,255,255,.8);font-weight:500;}
+    .vp-sub{font-size:12px;color:rgba(255,255,255,.35);}
+
+    /* info strip */
+    .video-info{
+      padding:1.4rem 1.8rem;
+      border-bottom:1px solid #EDEAE4;
+      background:#fff;
+    }
+    .vi-eyebrow{font-size:10px;color:#E84A2F;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:5px;}
+    .vi-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:#18150F;letter-spacing:-.5px;margin-bottom:4px;}
+    .vi-sub{font-size:12px;color:#AAA49C;}
+
+    /* prev/next nav */
+    .session-nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.9rem 1.8rem;
+      border-bottom:1px solid #EDEAE4;
+      background:#FAFAF8;
+    }
+    .sn-btn{
+      display:flex;align-items:center;gap:7px;
+      padding:9px 18px;
+      background:#fff;border:1px solid #DDD9D2;
+      border-radius:10px;color:#6A6560;
+      font-size:13px;font-weight:500;
+      font-family:'DM Sans',sans-serif;cursor:pointer;
+      text-decoration:none;transition:all .2s;
+    }
+    .sn-btn:hover{border-color:#E84A2F;color:#E84A2F;background:#FDE8E4;}
+    .sn-btn:disabled{opacity:.35;cursor:default;pointer-events:none;}
+    .sn-btn.primary{background:#E84A2F;border-color:#E84A2F;color:white;}
+    .sn-btn.primary:hover{background:#A8321F;border-color:#A8321F;color:white;}
+    .sn-dots{display:flex;gap:6px;}
+    .sn-dot{width:9px;height:9px;border-radius:50%;background:#EDEAE4;transition:background .2s;}
+    .sn-dot.active{background:#E84A2F;}
+    .sn-dot.done{background:#1C9A58;}
+
+    /* mark done */
+    .mark-done-row{padding:1rem 1.8rem;background:#fff;}
+    .mark-done-btn{
+      width:100%;padding:13px;
+      background:#FDE8E4;border:1px solid rgba(232,74,47,.25);
+      border-radius:12px;color:#E84A2F;
+      font-size:14px;font-weight:600;
+      font-family:'DM Sans',sans-serif;cursor:pointer;
+      transition:all .2s;
+    }
+    .mark-done-btn:hover{background:#E84A2F;color:white;border-color:#E84A2F;}
+    .mark-done-btn.done{
+      background:#E8F7EF;border-color:rgba(28,154,88,.2);
+      color:#1C9A58;cursor:default;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar{
+      background:#fff;
+      border-left:1px solid #EDEAE4;
+      display:flex;flex-direction:column;
+      overflow-y:auto;
+      max-height:calc(100vh - 58px);
+      position:sticky;top:58px;
+    }
+    .sidebar-header{
+      padding:1.2rem 1.2rem .9rem;
+      border-bottom:1px solid #EDEAE4;
+      position:sticky;top:0;background:#fff;z-index:2;
+    }
+    .sh-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#AAA49C;font-weight:600;}
+    .sh-course{font-size:15px;font-weight:700;color:#18150F;margin-top:4px;font-family:'Playfair Display',serif;}
+
+    .sidebar-sessions{padding:.5rem 0;}
+    .sb-session{
+      display:flex;align-items:center;gap:11px;
+      padding:.85rem 1.1rem;
+      cursor:pointer;text-decoration:none;
+      border-left:3px solid transparent;
+      transition:background .15s,border-color .15s;
+      position:relative;
+    }
+    .sb-session:hover{background:#FDE8E4;}
+    .sb-session.active{background:#FDE8E4;border-left-color:#E84A2F;}
+    .sb-session.done-session{border-left-color:#1C9A58;}
+    .sb-session.done-session:hover{background:#E8F7EF;}
+
+    .sb-num{
+      width:34px;height:34px;border-radius:9px;
+      background:#F5F3EF;
+      display:flex;align-items:center;justify-content:center;
+      font-size:12px;font-weight:700;color:#AAA49C;
+      flex-shrink:0;transition:background .2s,color .2s;
+    }
+    .sb-session.active .sb-num{background:#E84A2F;color:white;}
+    .sb-session.done-session .sb-num{background:#E8F7EF;color:#1C9A58;}
+
+    .sb-info{flex:1;min-width:0;}
+    .sb-title{font-size:13px;font-weight:500;color:#6A6560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .sb-session.active .sb-title{color:#18150F;font-weight:600;}
+    .sb-status{font-size:11px;color:#C8C4BC;margin-top:2px;}
+    .sb-session.active .sb-status{color:#E84A2F;}
+    .sb-session.done-session .sb-status{color:#1C9A58;}
+
+    .sb-arrow{font-size:11px;color:#DDD9D2;flex-shrink:0;transition:color .15s;}
+    .sb-session:hover .sb-arrow,.sb-session.active .sb-arrow{color:#E84A2F;}
+
+    /* sidebar progress footer */
+    .sidebar-progress{
+      padding:1rem 1.2rem;
+      border-top:1px solid #EDEAE4;
+      margin-top:auto;background:#FAFAF8;
+    }
+    .sp-label{display:flex;justify-content:space-between;font-size:11px;color:#AAA49C;margin-bottom:6px;}
+    .sp-bar{height:5px;background:#EDEAE4;border-radius:3px;overflow:hidden;}
+    .sp-fill{height:5px;background:#E84A2F;border-radius:3px;transition:width .5s ease;}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:860px){
+      .player-layout{grid-template-columns:1fr;}
+      .sidebar{position:static;max-height:none;border-left:none;border-top:1px solid #EDEAE4;}
+    }
+    @media(max-width:540px){
+      .player-topbar{padding:0 1rem;}
+      .tb-course-name,.tb-divider{display:none;}
+      .video-info,.session-nav,.mark-done-row{padding:.9rem 1rem;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="player-topbar">
+  <div class="tb-left">
+    <a href="#" class="tb-back" id="backBtn">← Back</a>
+    <div class="tb-divider"></div>
+    <div class="tb-crumbs">
+      <span class="tb-course-name" id="tbCourseName">Course</span>
+      <span class="tb-sep">›</span>
+      <span class="tb-session-name" id="tbSessionName">Session 1</span>
+    </div>
+  </div>
+  <a href="home.html" class="tb-logo">Al Mahjoub</a>
+</div>
+
+<!-- LAYOUT -->
+<div class="player-layout">
+
+  <!-- VIDEO COLUMN -->
+  <div class="video-col">
+
+    <div class="video-area">
+      <div class="video-placeholder" id="videoPlaceholder">
+        <div class="vp-ring" id="vpIcon">▶</div>
+        <div class="vp-title" id="vpTitle">Loading...</div>
+        <div class="vp-sub"   id="vpSub">Please wait</div>
+      </div>
+      <iframe id="videoFrame" style="display:none;"
+        allowfullscreen allow="autoplay;encrypted-media;fullscreen;picture-in-picture">
+      </iframe>
+      <video id="videoTag" style="display:none;width:100%;height:100%;background:#000;"
+        controls autoplay>
+      </video>
+    </div>
+
+    <!-- Info -->
+    <div class="video-info">
+      <div class="vi-eyebrow" id="viEyebrow">Grade 12 STEM</div>
+      <div class="vi-title"   id="viTitle">Session 1</div>
+      <div class="vi-sub"     id="viSub">Al Mahjoub Chemistry</div>
+    </div>
+
+    <!-- Prev / Dots / Next -->
+    <div class="session-nav">
+      <button class="sn-btn" id="prevBtn" onclick="goSession(currentSession-1)">← Previous</button>
+      <div class="sn-dots" id="snDots"></div>
+      <button class="sn-btn primary" id="nextBtn" onclick="goSession(currentSession+1)">Next →</button>
+    </div>
+
+    <!-- Mark Done -->
+    <div class="mark-done-row">
+      <button class="mark-done-btn" id="markDoneBtn" onclick="markDone()">✓ Mark Session as Done</button>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <div class="sh-eyebrow">Sessions</div>
+      <div class="sh-course" id="shCourse">Course Name</div>
+    </div>
+    <div class="sidebar-sessions" id="sidebarSessions"></div>
+    <div class="sidebar-progress">
+      <div class="sp-label"><span>Progress</span><span id="spPct">0%</span></div>
+      <div class="sp-bar"><div class="sp-fill" id="spFill" style="width:0%"></div></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="videos.js"></script>
+<script>
+const params       = new URLSearchParams(window.location.search);
+const courseId     = params.get('course') || 'chemical-fundamentals';
+const startSess    = parseInt(params.get('session') || '1');
+const PROGRESS_KEY = 'almahjoub_course_progress';
+const ENROLLED_KEY = 'almahjoub_enrolled';
+
+let currentSession = startSess;
+let courseData     = null;
+
+function init() {
+  // جلب بيانات الفيديو من localStorage (جاية من home.html)
+  const videoUrl = localStorage.getItem('currentVideoUrl');
+  const videoTitle = localStorage.getItem('currentVideoTitle');
+  
+  // لو فيه فيديو من home.html، اشتغله
+  if (videoUrl && videoTitle) {
+    // ننشئ session مؤقتة للفيديو
+    courseData = {
+      title: "Al Mahjoub Chemistry",
+      grade: "Chemistry Course",
+      sessions: [
+        { title: videoTitle, url: videoUrl }
+      ]
+    };
+    document.getElementById('shCourse').textContent = courseData.title;
+    buildSidebar();
+    loadSession(1);
+    
+    // نمسح الـ localStorage عشان الفيديو ما يكررش
+    localStorage.removeItem('currentVideoUrl');
+    localStorage.removeItem('currentVideoTitle');
+    return;
+  }
+  
+  // لو مفيش فيديو من home.html، كمل بالكود القديم
+  courseData = VIDEOS[courseId];
+  if (!courseData) {
+    document.getElementById('vpTitle').textContent = 'Course not found';
+    document.getElementById('vpSub').textContent   = 'Check the URL and try again';
+    return;
+  }
+  document.getElementById('backBtn').href   = `course-${courseId}.html`;
+  document.getElementById('shCourse').textContent = courseData.title;
+  buildSidebar();
+  loadSession(currentSession);
+}
+function getProgress() {
+  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}'); }
+  catch(e) { return {}; }
+}
+function saveProgress(p) { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); }
+
+function getCourseKey() {
+  const courses = ['chemical-fundamentals','stoichiometry','solutions',
+    'thermochemistry','gases','periodicity','bonding','kinetics',
+    'chemical-equilibrium','acid-base-equilibria','electrochemistry','organic-chemistry'];
+  const idx = courses.indexOf(courseId);
+  return idx >= 0 ? `grade12-${idx+1}` : courseId;
+}
+function isDone(s)    { return (getProgress()[getCourseKey()] || []).includes(s); }
+function getDoneList(){ return getProgress()[getCourseKey()] || []; }
+
+function buildSidebar() {
+  const total = courseData.sessions.length;
+  const done  = getDoneList();
+  const pct   = Math.round((done.length / total) * 100);
+  document.getElementById('spPct').textContent  = pct + '%';
+  document.getElementById('spFill').style.width = pct + '%';
+
+  document.getElementById('sidebarSessions').innerHTML = courseData.sessions.map((s, i) => {
+    const n      = i + 1;
+    const active = n === currentSession;
+    const d      = isDone(n);
+    return `
+    <a class="sb-session${active?' active':''}${d?' done-session':''}"
+       href="player.html?course=${courseId}&session=${n}"
+       onclick="goSessionLink(event,${n})">
+      <div class="sb-num">${d ? '✓' : n}</div>
+      <div class="sb-info">
+        <div class="sb-title">${s.title || 'Session '+n}</div>
+        <div class="sb-status">${d ? 'Done ✓' : active ? 'Now Playing' : 'Not started'}</div>
+      </div>
+      <div class="sb-arrow">▶</div>
+    </a>`;
+  }).join('');
+
+  document.getElementById('snDots').innerHTML = courseData.sessions.map((_,i) => {
+    const n = i+1;
+    const cls = n===currentSession?'active':isDone(n)?'done':'';
+    return `<div class="sn-dot ${cls}"></div>`;
+  }).join('');
+
+  document.getElementById('prevBtn').disabled = currentSession <= 1;
+  document.getElementById('nextBtn').disabled = currentSession >= total;
+  document.getElementById('nextBtn').textContent = currentSession >= total ? 'Last Session' : 'Next →';
+}
+
+function loadSession(n) {
+  currentSession = n;
+  const total = courseData.sessions.length;
+  const sess  = courseData.sessions[n-1];
+  if (!sess) return;
+
+  document.getElementById('tbCourseName').textContent  = courseData.title;
+  document.getElementById('tbSessionName').textContent = sess.title || `Session ${n}`;
+  document.getElementById('viEyebrow').textContent = courseData.grade || 'Grade 12 STEM';
+  document.getElementById('viTitle').textContent   = `${sess.title||'Session '+n} — ${courseData.title}`;
+  document.getElementById('viSub').textContent     = `Al Mahjoub Chemistry · Session ${n} of ${total}`;
+  document.title = `Al Mahjoub – ${courseData.title} · Session ${n}`;
+
+  const url         = sess.url || '';
+  const frame       = document.getElementById('videoFrame');
+  const videoTag    = document.getElementById('videoTag');
+  const placeholder = document.getElementById('videoPlaceholder');
+
+  frame.src = ''; frame.style.display = 'none';
+  videoTag.src = ''; videoTag.style.display = 'none';
+  placeholder.style.display = 'none';
+
+  if (!url) {
+    placeholder.style.display = 'flex';
+    document.getElementById('vpIcon').textContent  = courseData.icon || '▶';
+    document.getElementById('vpTitle').textContent = `${courseData.title} · Session ${n}`;
+    document.getElementById('vpSub').textContent   = 'Video coming soon';
+  } else if (url.includes('youtube.com') || url.includes('youtu.be') || url.includes('vimeo.com') || url.startsWith('http')) {
+    if (url.includes('youtube.com/watch')) {
+      const vid = url.split('v=')[1]?.split('&')[0];
+      frame.src = vid ? `https://www.youtube.com/embed/${vid}?autoplay=1` : url;
+    } else {
+      frame.src = url;
+    }
+    frame.style.display = 'block';
+  } else {
+    videoTag.src = url;
+    videoTag.style.display = 'block';
+    videoTag.load();
+  }
+
+  const doneBtn = document.getElementById('markDoneBtn');
+  if (isDone(n)) {
+    doneBtn.textContent = '✓ Already Done';
+    doneBtn.className   = 'mark-done-btn done';
+    doneBtn.disabled    = true;
+  } else {
+    doneBtn.textContent = '✓ Mark Session as Done';
+    doneBtn.className   = 'mark-done-btn';
+    doneBtn.disabled    = false;
+  }
+
+  buildSidebar();
+  history.replaceState(null, '', `player.html?course=${courseId}&session=${n}`);
+}
+
+function goSession(n) {
+  if (n<1 || n>courseData.sessions.length) return;
+  loadSession(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goSessionLink(e,n) { e.preventDefault(); goSession(n); }
+
+function markDone() {
+  const p   = getProgress();
+  const key = getCourseKey();
+  const done = p[key] || [];
+  if (!done.includes(currentSession)) {
+    done.push(currentSession);
+    p[key] = done;
+    saveProgress(p);
+    try {
+      const list = JSON.parse(localStorage.getItem(ENROLLED_KEY)||'[]');
+      const c = list.find(x=>x.id===key);
+      if (c) { c.progress = Math.round((done.length/courseData.sessions.length)*100); }
+      localStorage.setItem(ENROLLED_KEY, JSON.stringify(list));
+    } catch(e) {}
+  }
+  const btn = document.getElementById('markDoneBtn');
+  btn.textContent = '✓ Already Done';
+  btn.className   = 'mark-done-btn done';
+  btn.disabled    = true;
+  buildSidebar();
+  if (currentSession < courseData.sessions.length)
+    setTimeout(()=>goSession(currentSession+1), 900);
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Al Mahjoub – Learning Platform</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif"></div>
+
+<!-- ══════════ PAGE: AUTH ══════════ -->
+<div id="pageAuth">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <h2>Al Mahjoub</h2>
+        <p>Your learning journey starts here 🎓</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('login')">Login</button>
+        <button class="tab" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com"/>
+        </div>
+        <div class="fg">
+          <label>Education Level <span style="font-size:11px;color:var(--text3);">(optional)</span></label>
+          <select id="regGrade">
+            <option value="">Select your grade...</option>
+            <option value="Grade 10 STEM">Grade 10 STEM</option>
+            <option value="Grade 11 STEM">Grade 11 STEM</option>
+            <option value="Grade 12 STEM">Grade 12 STEM</option>
+            <option value="General Thanwia">General Thanwia</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="••••••••"/>
+        </div>
+        <button class="sbtn" onclick="doLogin()">Login</button>
+        <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:14px;">
+          Demo: use any email + password to log in
+        </p>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm" style="display:none;">
+        <div class="fg">
+          <label>Full Name</label>
+          <input type="text" id="regName" placeholder="Ahmed Mohamed"/>
+        </div>
+        <div class="fg">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="you@example.com"/>
+        </div>
+        <div class="fg">
+          <label>Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="+20 1XX XXX XXXX"/>
+        </div>
+        <div class="fg">
+          <label>Education Level <span style="font-size:11px;color:var(--text3);">(optional)</span></label>
+          <select id="regGrade">
+            <option value="">Select your grade...</option>
+            <option value="Grade 10 STEM">Grade 10 STEM</option>
+            <option value="Grade 11 STEM">Grade 11 STEM</option>
+            <option value="Grade 12 STEM">Grade 12 STEM</option>
+            <option value="General Thanwia">General Thanwia</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Password</label>
+          <input type="password" id="regPass" placeholder="••••••••" oninput="checkStrength(this.value)"/>
+          <div class="strength-bar-wrap">
+            <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+            <span class="strength-label" id="strengthLabel"></span>
+          </div>
+          <div class="strength-hints" id="strengthHints"></div>
+        </div>
+        <div class="fg">
+          <label>Confirm Password</label>
+          <input type="password" id="regPassConfirm" placeholder="••••••••" oninput="checkConfirm()"/>
+          <div class="confirm-msg" id="confirmMsg"></div>
+        </div>
+        <div class="fg">
+          <label>I am a...</label>
+          <div class="role-chips">
+            <div class="role-chip selected" id="roleStudent" onclick="selectRole('student')">👨‍🎓 Student</div>
+            <div class="role-chip" id="roleInstr" onclick="selectRole('instructor')">👨‍🏫 Instructor</div>
+          </div>
+        </div>
+        <button class="sbtn" onclick="doRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: STUDENT ══════════ -->
+<div id="pageStudent" class="hidden">
+  <nav class="nav">
+    <div class="logo">
+      Al Mahjoub <span class="logo-badge">Student</span>
+    </div>
+    <div class="nav-btns">
+      <span style="font-size:13px;color:var(--text2);" id="navName"></span>
+      <button class="nbtn" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Welcome back, <span id="studentName">Ahmed</span> 👋</h1>
+    <p>Continue your learning journey — you're doing great!</p>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-num">4</div><div class="hs-lbl">Courses</div></div>
+      <div class="hs"><div class="hs-num">12</div><div class="hs-lbl">Videos Watched</div></div>
+      <div class="hs"><div class="hs-num">85%</div><div class="hs-lbl">Quiz Avg.</div></div>
+    </div>
+  </div>
+
+  <div class="dash">
+    <div class="dash-tabs">
+      <button class="dtab active" onclick="switchSTab('courses', this)">My Courses</button>
+      <button class="dtab"        onclick="switchSTab('explore', this)">Explore</button>
+      <button class="dtab"        onclick="switchSTab('quizzes', this)">Quizzes</button>
+    </div>
+
+    <!-- MY COURSES TAB -->
+    <div id="sTabCourses">
+      <div class="sec-title">
+        My Enrolled Courses
+        <a onclick="switchSTab('explore', document.querySelectorAll('#pageStudent .dtab')[1])">+ Browse more</a>
+      </div>
+      <div class="cgrid" id="enrolledGrid"></div>
+    </div>
+
+    <!-- EXPLORE TAB -->
+    <div id="sTabExplore" class="hidden">
+      <div class="sec-title">All Courses</div>
+      <div class="search-row">
+        <input type="text" id="exploreSearch" placeholder="Search courses..." oninput="filterExplore()"/>
+      </div>
+      <div class="filter-chips" id="filterChips"></div>
+      <div class="cgrid" id="exploreGrid"></div>
+    </div>
+
+    <!-- QUIZZES TAB -->
+    <div id="sTabQuizzes" class="hidden">
+      <div class="sec-title">Available Quizzes</div>
+      <div class="cgrid" id="quizGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE: INSTRUCTOR ══════════ -->
+<div id="pageInstructor" class="hidden">
+  <nav class="nav">
+    <div class="logo">
+      Al Mahjoub <span class="logo-badge">Instructor</span>
+    </div>
+    <div class="nav-btns">
+      <button class="nbtn" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dash">
+    <div class="dash-header">
+      <h1>Instructor Panel</h1>
+      <div class="welcome">Manage your courses and upload content</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-lbl">Courses Published</div></div>
+      <div class="stat-card"><div class="stat-num">248</div><div class="stat-lbl">Total Students</div></div>
+      <div class="stat-card"><div class="stat-num">4.8★</div><div class="stat-lbl">Avg. Rating</div></div>
+    </div>
+
+    <div class="dash-tabs">
+      <button class="dtab active" onclick="switchITab('upload', this)">Upload Video</button>
+      <button class="dtab"        onclick="switchITab('mycourses', this)">My Courses</button>
+    </div>
+
+    <!-- UPLOAD TAB -->
+    <div id="iTabUpload">
+      <div class="upload-panel">
+        <div class="upload-zone" onclick="triggerUpload()">
+          <div class="upload-icon">🎬</div>
+          <p><strong>Click to upload a video</strong> or paste a YouTube link below</p>
+          <p style="font-size:12px;margin-top:4px;">Supports MP4, MOV, AVI — up to 2GB per file</p>
+        </div>
+        <input type="file" id="fileInput" accept="video/*" style="display:none" onchange="onFileChosen(event)"/>
+
+        <div class="form-row" style="margin-top:1rem;">
+          <div class="field">
+            <label>Video Title *</label>
+            <input type="text" id="vidTitle" placeholder="e.g. Introduction to Algebra"/>
+          </div>
+          <div class="field">
+            <label>Course</label>
+            <select id="vidCourse">
+              <option>Algebra Fundamentals</option>
+              <option>Python for Beginners</option>
+              <option>Physics Explained</option>
+              <option>Chemistry Basics</option>
+              <option value="new">+ Create New Course</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Subject / Category</label>
+            <input type="text" id="vidSubject" placeholder="e.g. Mathematics"/>
+          </div>
+          <div class="field">
+            <label>YouTube Link (optional)</label>
+            <input type="text" id="ytLink" placeholder="https://youtube.com/watch?v=..."/>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="field">
+            <label>Description</label>
+            <textarea id="vidDesc" rows="3" placeholder="What will students learn in this video?"></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button class="upload-btn" onclick="submitVideo()">Publish Video</button>
+          <span style="font-size:12px;color:var(--text3);">Fields marked * are required</span>
+        </div>
+
+        <div class="uploaded-list" id="uploadedList"></div>
+      </div>
+    </div>
+
+    <!-- MY COURSES TAB -->
+    <div id="iTabMycourses" class="hidden">
+      <div class="sec-title">My Published Courses</div>
+      <div class="cgrid" id="instrGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ VIDEO PLAYER MODAL ══════════ -->
+<div class="modal-bg" id="playerModal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">Course</h3>
+      <button class="xbtn" onclick="closePlayer()">✕</button>
+    </div>
+    <div class="embed">
+      <iframe id="ytFrame" src="" allowfullscreen allow="autoplay;encrypted-media"></iframe>
+    </div>
+    <div class="vid-list" id="vidList"></div>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ MODAL ══════════ -->
+<div class="modal-bg" id="quizModal">
+  <div class="quiz-modal-box">
+    <div class="quiz-header">
+      <h3 id="quizTitle">Quiz</h3>
+      <div class="quiz-sub" id="quizSub"></div>
+      <div class="quiz-progress" id="quizProgress"></div>
+    </div>
+    <div id="quizBody"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
